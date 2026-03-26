@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>竞技场幸存者</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>竞技场幸存者</h1>
+          <p>WASD 移动 · 鼠标瞄准 · 鼠标左键冲刺 · 自动射击 · R 重开 · P 暂停</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="settingsButton" class="ghost-button">设置</button>
+          <button id="restartButton" class="restart-button">重新开始</button>
+        </div>
+      </header>
+
+      <main class="game-shell">
+        <div class="hud">
+          <div class="hud-item"><span>生命</span><strong id="hpValue">100</strong></div>
+          <div class="hud-item"><span>击杀</span><strong id="killValue">0</strong></div>
+          <div class="hud-item"><span>时间</span><strong id="timeValue">0.0秒</strong></div>
+          <div class="hud-item"><span>敌人</span><strong id="enemyValue">0</strong></div>
+          <div class="hud-item"><span>等级</span><strong id="levelValue">1</strong></div>
+          <div class="hud-item"><span>经验</span><strong id="xpValue">0 / 6</strong></div>
+          <div class="hud-item"><span>冲刺</span><strong id="dashValue">就绪</strong></div>
+          <div class="hud-item"><span>武器</span><strong id="weaponValue">基础</strong></div>
+          <div class="hud-item"><span>最佳</span><strong id="bestValue">0.0秒</strong></div>
+          <div class="hud-item"><span>Boss</span><strong id="bossValue">--</strong></div>
+        </div>
+
+        <div class="stats-panel">
+          <div class="stat-chip"><span>伤害</span><strong id="statDamage">20</strong></div>
+          <div class="stat-chip"><span>射速</span><strong id="statFireRate">5.9/秒</strong></div>
+          <div class="stat-chip"><span>子弹数</span><strong id="statBulletCount">1</strong></div>
+          <div class="stat-chip"><span>穿透</span><strong id="statPierce">0</strong></div>
+          <div class="stat-chip"><span>移速</span><strong id="statMoveSpeed">270</strong></div>
+          <div class="stat-chip"><span>关卡</span><strong id="stageValue">阶段一</strong></div>
+        </div>
+
+        <div class="game-layout">
+          <div class="canvas-wrap">
+            <canvas id="game" width="960" height="540"></canvas>
+            <div id="overlay" class="overlay">
+              <div class="overlay-card">
+                <h2 id="overlayTitle">竞技场幸存者</h2>
+                <p id="overlayText">点击开始，尽可能活久一点，并在 180 秒后完成通关。</p>
+                <button id="overlayButton">开始游戏</button>
+              </div>
+            </div>
+
+            <div id="upgradeOverlay" class="overlay hidden upgrade-overlay">
+              <div class="overlay-card upgrade-card">
+                <h2>升级：选择一个强化</h2>
+                <p class="upgrade-subtitle">每次升级都会改变这一局的打法。下面会直接显示升级后的关键属性变化，别再靠猜了。</p>
+                <div id="upgradeOptions" class="upgrade-options"></div>
+              </div>
+            </div>
+
+            <div id="settingsOverlay" class="overlay hidden settings-overlay">
+              <div class="overlay-card settings-card">
+                <h2>设置</h2>
+                <label class="setting-row">
+                  <span>音量</span>
+                  <input id="volumeSlider" type="range" min="0" max="100" value="35" />
+                </label>
+                <label class="setting-row checkbox-row">
+                  <input id="muteToggle" type="checkbox" />
+                  <span>静音</span>
+                </label>
+                <button id="closeSettingsButton">关闭设置</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-panel">
+            <section class="log-panel">
+              <h3>升级记录</h3>
+              <div id="upgradeLog" class="log-list"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
